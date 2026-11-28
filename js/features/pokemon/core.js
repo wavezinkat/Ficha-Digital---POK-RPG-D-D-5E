@@ -3,9 +3,8 @@
 let PKSRC='t';
 const MEGAON=new WeakSet();
 function megaRevert(p){if(!p.mg)return;const b=p.mg.bk;p.at=b.at;p.ac=b.ac;p.sx=b.sx;p.ab=b.ab;if(b.abDesc===undefined)delete p.abDesc;else p.abDesc=b.abDesc;if(b.abAny===undefined)delete p.abAny;else p.abAny=b.abAny;delete p.mg;MEGAON.delete(p)}
-const HASDB=typeof PKDB!='undefined',SPX=HASDB?Object.fromEntries(PKDB.map(p=>[p.i,p])):{},SPR='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
-const TYP={bug:'Inseto',dark:'Sombrio',dragon:'Dragão',electric:'Elétrico',fairy:'Fada',fighting:'Lutador',fire:'Fogo',flying:'Voador',ghost:'Fantasma',grass:'Planta',ground:'Terra',ice:'Gelo',normal:'Normal',poison:'Venenoso',psychic:'Psíquico',rock:'Pedra',steel:'Aço',water:'Água'},
-SZN={tiny:'Miúdo',small:'Pequeno',medium:'Médio',large:'Grande',huge:'Enorme',gargantuan:'Imenso',varies:'Variável'},
+const HASDB=typeof PKDB!='undefined',SPX=HASDB?Object.fromEntries(PKDB.map(p=>[p.i,p])):{};
+const SZN={tiny:'Miúdo',small:'Pequeno',medium:'Médio',large:'Grande',huge:'Enorme',gargantuan:'Imenso',varies:'Variável'},
 SKN={acrobatics:['Acrobacia',1],'animal handling':['Adestrar Animais',4],arcana:['Arcanismo',3],athletics:['Atletismo',0],deception:['Enganação',5],history:['História',3],insight:['Intuição',4],intimidation:['Intimidação',5],investigation:['Investigação',3],medicine:['Medicina',4],nature:['Natureza',3],perception:['Percepção',4],performance:['Atuação',5],persuasion:['Persuasão',5],religion:['Religião',3],'sleight of hand':['Prestidigitação',1],stealth:['Furtividade',1],survival:['Sobrevivência',4]},
 EGN={amorphous:'Amorfo',bug:'Inseto',ditto:'Ditto',dragon:'Dragão',fairy:'Fada',field:'Campo',flying:'Voador','gender unknown':'Sem gênero',grass:'Planta','human-like':'Humanoide',mineral:'Mineral',monster:'Monstro',undiscovered:'Indescoberto','water 1':'Água 1','water 2':'Água 2','water 3':'Água 3'},
 SPN={walking:'Caminhada',burrowing:'Escavação',climbing:'Escalada',flying:'Voo',hover:'Flutuação',swimming:'Natação'},SEN={blindsight:'Visão às cegas',darkvision:'Visão no escuro',tremorsense:'Sentido sísmico',truesight:'Visão verdadeira'},
@@ -20,8 +19,7 @@ HELDCAT=['held','heldsp','berry','evo','consp','custom','mega'];
 const pwl=md=>Array.isArray(md.pw)?md.pw.filter(a=>SVK.includes(a)):[];
 const title=s=>String(s).replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase()),mvn=id=>HASDB&&PKMV[id]?PKMV[id][0]:title(id),abn=id=>HASDB&&PKAB[id]?PKAB[id][0]:title(id),
 pbn=l=>Math.ceil(l/4)+1,stab=l=>l<3?0:Math.floor((l-3)/4)+1,PKT=()=>{const a=charData.pokemons=charData.pokemons||[];a.forEach(pkFix);pkAssign(a);return a},PKL=()=>PKSRC=='w'?WILDL():PKT(),ft=v=>`${v} pés (${(v*.3).toFixed(1).replace('.0','')}m)`,
-art=(s,sh)=>`${SPR}other/official-artwork/${sh?'shiny/':''}${s.no}.png`,spr=(s,sh)=>`${SPR}${sh?'shiny/':''}${s.no}.png`,
-pimg=p=>p.img||(SPX[p.sp]?art(SPX[p.sp],p.shiny):''),tb=t=>`<span class="tb t-${t}">${TYP[t]||(t=='varies'?'Variável':t)}</span>`,
+tb=t=>`<span class="tb t-${t}">${TYP[t]||(t=='varies'?'Variável':t)}</span>`,
 snap=s=>({t:s.t,sk:s.sk,sv:s.sv,se:s.se,spd:s.sp,ab:s.ab}),pkAsi=s=>[0,4,3,2][s.ls||1],hasT=(p,n)=>(p.tl||[]).some(t=>t.name==n),
 maxHp=p=>p.hpMax+(p.loy==2?Math.ceil(p.lvl/2):p.loy==3?p.lvl:0),acOf=p=>p.ac+(p.tl||[]).filter(t=>t.name=='Aumento de CA').length;
 document.body.insertAdjacentHTML('beforeend','<div id="pk" class="ov hide"></div><div id="pkd" class="ov hide"></div>');

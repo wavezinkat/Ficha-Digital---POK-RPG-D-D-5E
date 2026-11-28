@@ -1,6 +1,6 @@
 // js/features/pokemon/creation.js — Pokémon: criação
 /* ---- criação ---- */
-function pkFix(p){if(p.mg&&!MEGAON.has(p))megaRevert(p);const d={loy:0,at:[10,10,10,10,10,10],mv:[],tl:[],vol:[],st:'',held:null,asiPend:0,evoPend:0,asiSp:[0,0,0,0,0,0],sx:{t:[],sk:[],sv:[],se:[],spd:[],ab:[]},hd:'d8',sex:'-',ac:10,notes:'',sp:''};for(const k in d)if(p[k]===undefined)p[k]=d[k];p.lvl=Math.max(1,+p.lvl||1);if(p.hpMax===undefined)p.hpMax=10;if(p.hpCur===undefined)p.hpCur=p.hpMax;return p}
+function pkFix(p){if(p.img&&!p.imgVariant)p.imgVariant=spriteVariant(p);if(p.mg&&!MEGAON.has(p))megaRevert(p);const d={loy:0,at:[10,10,10,10,10,10],mv:[],tl:[],vol:[],st:'',held:null,asiPend:0,evoPend:0,asiSp:[0,0,0,0,0,0],sx:{t:[],sk:[],sv:[],se:[],spd:[],ab:[]},hd:'d8',sex:'-',ac:10,notes:'',sp:''};for(const k in d)if(p[k]===undefined)p[k]=d[k];p.lvl=Math.max(1,+p.lvl||1);if(p.hpMax===undefined)p.hpMax=10;if(p.hpCur===undefined)p.hpCur=p.hpMax;return p}
 function applyNat(at,n,sg_){for(const[k,v]of Object.entries(PKNAT[n]||{})){const i=SVK.indexOf(k);if(i>=0)at[i]=Math.max(1,Math.min(30,at[i]+sg_*v))}}
 const natL=n=>Object.entries(PKNAT[n]||{}).map(([k,v])=>(v>0?'+':'−')+ATL[SVK.indexOf(k)]).join(' ')||'(neutra)';
 function newPk(s,L,o){const at=[...s.at],hdn=+s.hd.slice(1),cm=mod(at[2]);let hp=s.hp,pend=0;for(let l=s.ml+1;l<=L;l++)hp+=Math.max(1,Math.floor(hdn/2)+1+cm);for(const l of [4,8,12,16,20])if(l>s.ml&&l<=L)pend+=pkAsi(s);

@@ -3,7 +3,7 @@
     function updateCharImage() {
         let url = document.getElementById('char-img').value;
         charData.img = url;
-        document.getElementById('char-avatar-preview').src = url;
+        document.getElementById('char-avatar-preview').src = url || 'img/field/132.png';
     }
 
     function updateBackground() {

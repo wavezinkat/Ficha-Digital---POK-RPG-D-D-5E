@@ -1,0 +1,84 @@
+/* Modo escuro (Configurar > Personalização Visual > Modo escuro). Ativa com html.dark */
+html.dark{color-scheme:dark;--field-paper:#1b272c;--field-ink:#e5eeea;--tx-muted:#a6b8b1}
+html.dark .wb.board{background-color:#121a1d;background-image:radial-gradient(#4a5f5a55 .85px,transparent .85px)}
+html.dark .box,html.dark.mob .box{background:var(--field-paper);color:var(--field-ink);border-color:#34474d;box-shadow:0 3px 12px #0006;--tx:var(--field-ink);--gold:#e8b45b;--tx-muted:#a6b8b1}
+html.dark .bx{background:#243238;border-bottom-color:#34474d}
+html.dark .bx b,html.dark .box :is(h2,h3,h4,label){color:var(--field-ink)}
+html.dark .bx button{background:#33454a;color:#d5e3dd}
+html.dark .bx button:hover{color:#fff;background:#44595f}
+html.dark .box .note,html.dark .box small,html.dark .box .spec-desc,html.dark .box .by>p{color:#a6b8b1}
+html.dark .box :is(input[type=text],input[type=number],input[type=search],textarea,select){background:#111b1f;color:#e5eeea;border-color:#3d5258}
+html.dark .box option,html.dark .pkw option{background:#111b1f;color:#e5eeea}
+html.dark .box input[readonly]{background:#17242a!important;color:#93a79f!important}
+html.dark .box ::placeholder,html.dark .pkw ::placeholder{color:#7f938b}
+html.dark .box .card{color:var(--field-ink);background:#22323a;border-color:#34474d}
+html.dark .box .btn.alt,html.dark .box .chip:not(.sel),html.dark .box .ib,html.dark .box .lnk{color:#d5e3dd;background:#2a3b42;border-color:#40565c}
+html.dark .box :is(.feature-card,.attr-box,.list-card,.hd){color:var(--field-ink);background:#22323a;border-color:#3a4e54}
+html.dark .box .feature-card :is(p,h4),html.dark .box .attr-box :is(b,span),html.dark .box .spec-item,html.dark .box .prof-item{color:#d7e5df}
+html.dark .box .feature-card h4 small,html.dark .box .hd small{color:#a6b8b1}
+html.dark .box [style*="#666"],html.dark .box [style*="#555"],html.dark .box [style*="#444"],html.dark .box [style*="#888"],html.dark #trainer-features-list [style*="#555"]{color:#a6b8b1!important}
+html.dark .box hr{border-color:#3a4e54!important}
+html.dark .box .ir,html.dark .box .tyc,html.dark .pkw .irow,html.dark .pkw .ir,html.dark .pkw .tyc{color:#dbe8e2}
+html.dark .box .ir .im small,html.dark .box .tyc small,html.dark .box .tyc .note,html.dark .pkw .tyc .note,html.dark .pkw .tyc small,html.dark .pkw .irow small{color:#a6b8b1}
+html.dark .box .iq{background:#2a3b42}html.dark .box .iq button{color:#d5e3dd}
+html.dark .box .ft-ctl button,html.dark .box .ig h4 small,html.dark .box .prof-item strong,html.dark .box .attr-box>div[id^="mod-"]{color:#bfe6d2!important;background:#2c4a41}
+html.dark .box .attr-box strong{color:#a6c2b4}
+html.dark .wc.pkw{background:#1f2c32;color:var(--field-ink);--tx:var(--field-ink);--tx-muted:#a6b8b1}
+html.dark .pkw .pks,html.dark .pkw .pka,html.dark .pkw .pkab,html.dark .pkw .ab,html.dark .pkw .sk{background:#26363d;color:var(--field-ink);border-color:#3d5258}
+html.dark .pkw :is(h2,h3,h4,label,.note,.ab small,.ab b,.sk b,.abl b,.mini2 span,.lvbig small,.lvbig b,.pka summary){color:#d5e3dd}
+html.dark .pkw .pka summary,html.dark .pkw .artw,html.dark .pkw .mini2 span,html.dark .pkw .ab{background:#2d4047}
+html.dark .pkw :is(input[type=text],input[type=number],select,textarea){background:#111b1f;color:#e5eeea;border-color:#3d5258}
+html.dark .pkw .chip:not(.sel),html.dark .pkw .btn.alt{background:#2a3b42;color:#d5e3dd}
+html.dark .box .pm b,html.dark .box .pm small,html.dark .pkw .mini2 b,html.dark .pkw .abl b{color:#dbe8e2}
+html.dark .box .pa button,html.dark .box .pn,html.dark .pkw .lvbig,html.dark .pkw .srch{background:#2a3b42;color:#d5e3dd;border-color:#40565c}
+html.dark .pkw .srch input{color:#e5eeea;background:transparent}
+html.dark .pkw .si:not(.on){background:#2a3b42;border-color:#40565c;color:#d5e3dd}
+html.dark .pkw .si:disabled{color:#71857d}
+html.dark .box .hpb{background:#0f171a}
+html.dark .box .pc.tyc,html.dark .pkw .tyc{background:linear-gradient(115deg,color-mix(in srgb,var(--c1) 22%,#22323a),#22323a 78%)!important}
+html.dark .box .pc.tyc:hover,html.dark .pkw .tyc:hover{border-color:#6b8f80;background:linear-gradient(115deg,color-mix(in srgb,var(--c1) 32%,#22323a),#2a3b42 78%)!important}
+html.dark .box .pc .pm b,html.dark .pkw .tyc b{color:#eef6f2}
+html.dark .box .pc .pm small,html.dark .pkw .tyc small{color:#b3c4bd}
+html.dark .box .pc .pn{color:#f1d9a0;background:#4a3b1c;border-color:#7d6633}
+html.dark .box .pc .pa button,html.dark .box .ib,html.dark .pkw .ib{color:#d5e3dd;background:#2a3b42;border:1px solid #40565c}
+html.dark .box .pc .pa .delete-btn,html.dark .box .ib.dl,html.dark .pkw .ib.dl{color:#ffb4ac;background:#442626;border-color:#7a4540}
+html.dark .box .pc .pa button:hover:not(:disabled),html.dark .box .ib:hover,html.dark .pkw .ib:hover{background:#3f6a58;color:#fff}
+html.dark .box .pc .pa .delete-btn:hover:not(:disabled),html.dark .box .ib.dl:hover,html.dark .pkw .ib.dl:hover{background:#9c3a33;color:#fff}
+html.dark .box .srch,html.dark .pkw .srch{background:#111b1f;border:1px solid #3d5258;color:#d5e3dd}
+html.dark .box .srch input,html.dark .pkw .srch input{color:#e5eeea}
+html.dark .box .srch i,html.dark .pkw .srch i,html.dark .box .ig-ch{color:#a6b8b1}
+html.dark .box .ii,html.dark .pkw .ii{color:#d5e3dd;background:#2a3b42}
+html.dark .box .btn:not(.alt),html.dark .pkw .btn:not(.alt),html.dark .pkw .chip.sel:not([class*="t-"]){color:#fff;background:#2d62b8;border-color:#3b73cc}
+html.dark .pkw .rl,html.dark .pkw .ac{background:#2d4047}
+html.dark .box label>i,html.dark .box :is(.ft-ch,.fa-star[style]),html.dark .box .tcb button{color:#f0c36d!important}
+html.dark .box .cn button,html.dark .pkw .pp button{color:#d5e3dd;background:#2a3b42}
+html.dark .box .ub.c,html.dark .pkw .mini>div{background:#2a3b42;color:#d5e3dd}
+html.dark .pkw .mini :is(b,small),html.dark .pkw .mst{color:#b9cbc3}
+html.dark .pkw .wnav>.lnk{color:#e0efe2}
+html.dark .box :is(.tchip,.ach) .x{color:#ff9a92}
+html.dark :is(.box,.pkw) .u-reacao{background:#5a3d16;color:#ffdca8}
+html.dark :is(.box,.pkw) .u-acaolivre{background:#1f4a37;color:#bdeed3}
+html.dark .mst{color:#b9cbc3}
+html.dark .pkw .ac :is(b,small){color:#e5eeea}
+html.dark .pkw .rl :is(b,small,i){color:#d5e3dd}
+/* caixa do assistente e janelas gerais */
+html.dark .extra-message{background:#22323a;border-color:#3a4e54;color:#e5eeea}
+html.dark .extra-message small{border-top-color:#3a4e54;color:#a6b8b1}
+html.dark .extra-message.player{background:#2c4a41;border-color:#3f6659}
+html.dark .extra-message.waiting{color:#a6b8b1}
+html.dark .extra-prompts{border-top-color:#34474d}
+html.dark .extra-prompts button,html.dark .extra-model button{background:#2a3b42;border-color:#40565c;color:#d5e3dd}
+html.dark .extra-prompts button:hover,html.dark .extra-model button:hover{background:#365058}
+html.dark .extra-model{background:#1f2c32;color:#c3d3cc}
+html.dark .extra-form{border-top-color:#34474d}
+html.dark #extra-panel{background:#17242a;color:#e5eeea}
+html.dark #extra-panel .extra-form input{background:#111b1f;color:#e5eeea;border-color:#3d5258}
+html.dark #extra-panel .extra-form input::placeholder{color:#7f938b}
+/* interruptor */
+.dark-switch{display:flex;align-items:center;gap:12px;margin-top:14px;cursor:pointer;font-weight:600}
+.dark-switch input{position:absolute;opacity:0;pointer-events:none}
+.dark-switch .track{position:relative;width:46px;height:26px;flex:none;border-radius:99px;background:#9fb1a8;transition:background .2s}
+.dark-switch .track::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px #0005}
+.dark-switch input:checked+.track{background:#4f8cff}
+.dark-switch input:checked+.track::after{transform:translateX(20px)}
+.dark-switch input:focus-visible+.track{outline:3px solid #44a7ef;outline-offset:2px}

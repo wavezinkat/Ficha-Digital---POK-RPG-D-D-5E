@@ -2,7 +2,7 @@
 /* ---- animação de dados + resultado ---- */
 document.body.insertAdjacentHTML('beforeend','<div id="rv" class="ov hide" onclick="if(event.target==this)rvClose()"></div><div id="mgv" class="ov hide" onclick="show(\'mgv\',0)"></div>');
 function showRes(r){RV=r;const el=$('rv');el.innerHTML=`<div class="rcard"><h3>${r.title}</h3><div class="rstage">${r.dice.map(d=>`<div class="die d${d.f} ${d.drop?'drop':''}"><b>?</b></div>`).join('')||'<i class="fas fa-dice-d20 spin"></i>'}</div><div id="rdet" class="rdet"></div></div>`;show('rv',1);sfx('dice');
- const bs=[...el.querySelectorAll('.die b')];let t=0;const iv=setInterval(()=>{bs.forEach((b,i)=>b.textContent=R(r.dice[i].f));if(++t>12){clearInterval(iv);bs.forEach((b,i)=>b.textContent=r.dice[i].v);el.querySelectorAll('.die').forEach(x=>x.classList.add('done'));renderRes()}},70)}
+ const bs=[...el.querySelectorAll('.die b')];let t=0;const iv=setInterval(()=>{bs.forEach((b,i)=>b.textContent=R(r.dice[i].f));if(++t>12){clearInterval(iv);bs.forEach((b,i)=>b.textContent=r.dice[i].v);el.querySelectorAll('.die').forEach(x=>x.classList.add('done'));if(r.kind=='metro'){const d=$('rdet');if(d)d.innerHTML='<div class="rtag"><i class="fas fa-bell bell-ring"></i></div>';sfx('bell');setTimeout(()=>{if(RV===r)renderRes()},1250)}else renderRes()}},70)}
 const rvClose=()=>{show('rv',0);RV=null;if(CS)bRender()};
 const mbLeft=()=>{if(tpath()!='Treinador Ás'||trainerLevel<5)return 0;const x=rVis().find(y=>y.n=='Mestre de Batalha');return x?x.max-((charData.uses||{})[x.k]||0):0};
 function mbAdd(){const r=RV,x=rVis().find(y=>y.n=='Mestre de Batalha'),sp=charData.uses=charData.uses||{};if(!x||r.mb||mbLeft()<1)return;sp[x.k]=(sp[x.k]||0)+1;const v=R(6);r.mb=v;r.total=r.base+v;renderUsos();sfx('ok');renderRes()}

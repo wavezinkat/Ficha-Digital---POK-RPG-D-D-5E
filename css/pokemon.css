@@ -216,14 +216,14 @@
   min-width: 0;
 }
 
-.mini {
+.pkw .mini {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 6px;
   margin: 8px 0;
 }
 
-.mini > div {
+.pkw .mini > div {
   background: rgba(10, 18, 34, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 11px;
@@ -231,17 +231,17 @@
   text-align: center;
 }
 
-.mini small {
+.pkw .mini small {
   display: block;
   font-size: 10px;
   color: #a9bcd9;
 }
 
-.mini b {
+.pkw .mini b {
   font-size: 18px;
 }
 
-.mini input {
+.pkw .mini input {
   padding: 3px;
   text-align: center;
 }

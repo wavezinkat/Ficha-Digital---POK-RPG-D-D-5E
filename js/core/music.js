@@ -20,7 +20,7 @@ function muSet(i,play){const t=MUSIC[(i+MUSIC.length)%MUSIC.length];MU.track=t.f
 function muNext(d){if(MUSIC.length<2)return muSet(muIdx());let i=muIdx();if(MU.mode=='shuffle'&&!d){let j;do{j=Math.floor(Math.random()*MUSIC.length)}while(j==i);i=j}else i+=d||1;muSet(i)}
 bgm.addEventListener('ended',()=>{if(MU.mode!='one')muNext(1)});
 bgm.addEventListener('error',()=>{/* arquivo sumiu: pula para a próxima faixa existente */if(MUSIC.length>1&&bgm.dataset.err!=MU.track){bgm.dataset.err=MU.track;muNext(1)}});
-bgm.loop=MU.mode=='one';bgm.src=MUSIC[muIdx()].f;MU.track=MUSIC[muIdx()].f;muBg();
+bgm.loop=MU.mode=='one';MU.track=MUSIC[muIdx()].f;if(bgm.getAttribute('src')!==MU.track)bgm.src=MU.track;muBg();
 /* detecção automática: servidores que listam a pasta (Live Server, python -m http.server, Apache...) */
 async function muScan(){let add=0;if(!/^https?:/.test(location.protocol))return muDraw();
  try{const r=await fetch('music/',{cache:'no-store'});if(r.ok){const h=await r.text(),d=document.createElement('div');d.innerHTML=h;

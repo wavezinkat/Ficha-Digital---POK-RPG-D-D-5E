@@ -1,31 +1,154 @@
-/* sw.js — Service Worker do PokeRPG (offline).
-   - App shell (HTML/CSS/JS/ícones/wallpapers): guardado na instalação.
-   - Músicas, fontes, Font Awesome e sprites externos: guardados conforme são usados (cache em tempo de execução).
-   Ao alterar qualquer arquivo do site, aumente VERSION para os celulares baixarem a versão nova. */
-const VERSION = "v2";
-const SHELL = "pokerpg-shell-" + VERSION;
-const RUNTIME = "pokerpg-runtime-" + VERSION;
+/* Cache versionado da mesa. Músicas, papéis de parede e sprites remotos entram conforme o uso. */
+const SHELL = "pokerpg-shell-field-light-v1";
+const RUNTIME = "pokerpg-runtime-v2";
 const CORE = [
-  "./",
-  "./index.html",
-  "./manifest.json",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
   "./css/base.css",
+  "./css/capture.css",
   "./css/combat-multi.css",
   "./css/combat.css",
+  "./css/dark.css",
+  "./css/fa-solid-900.woff2",
+  "./css/field.css",
+  "./css/fontawesome.min.css",
   "./css/inventory.css",
   "./css/master.css",
   "./css/mega.css",
   "./css/mobile.css",
+  "./css/outfit.woff2",
   "./css/party.css",
   "./css/pokemon-sheet.css",
   "./css/pokemon.css",
+  "./css/press-start.woff2",
   "./css/status-bar.css",
   "./css/theme-glass.css",
   "./css/theme-pokemon.css",
   "./css/traits.css",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/maskable-192.png",
+  "./icons/maskable-512.png",
+  "./img/balls/dive-ball.png",
+  "./img/balls/dusk-ball.png",
+  "./img/balls/great-ball.png",
+  "./img/balls/heal-ball.png",
+  "./img/balls/heavy-ball.png",
+  "./img/balls/level-ball.png",
+  "./img/balls/love-ball.png",
+  "./img/balls/luxury-ball.png",
+  "./img/balls/master-ball.png",
+  "./img/balls/moon-ball.png",
+  "./img/balls/nest-ball.png",
+  "./img/balls/net-ball.png",
+  "./img/balls/poke-ball.png",
+  "./img/balls/quick-ball.png",
+  "./img/balls/repeat-ball.png",
+  "./img/balls/timer-ball.png",
+  "./img/balls/ultra-ball.png",
+  "./img/field/132.png",
+  "./img/field/133.png",
+  "./img/field/143.png",
+  "./img/field/143.webp",
+  "./img/field/151.png",
+  "./img/field/25.png",
+  "./img/field/25.webp",
+  "./img/field/94.png",
+  "./img/field/94.webp",
+  "./img/field/extra.webp",
+  "./img/field/forest.webp",
+  "./img/field/great-ball.png",
+  "./img/field/kanto.webp",
+  "./img/field/mark.webp",
+  "./img/field/master-ball.png",
+  "./img/field/poke-ball.png",
+  "./img/field/potion.png",
+  "./img/field/premier-ball.png",
+  "./img/field/rare-candy.png",
+  "./img/field/town-map.png",
+  "./img/field/ultra-ball.png",
+  "./img/homebrew/aereon-shiny.png",
+  "./img/homebrew/aereon.png",
+  "./img/homebrew/belseraph-shiny.png",
+  "./img/homebrew/belseraph.png",
+  "./img/homebrew/brawleon-shiny.png",
+  "./img/homebrew/brawleon.png",
+  "./img/homebrew/drakeon-shiny.png",
+  "./img/homebrew/drakeon.png",
+  "./img/homebrew/droideon-shiny.png",
+  "./img/homebrew/droideon.png",
+  "./img/homebrew/eeveon-shiny.png",
+  "./img/homebrew/eeveon.png",
+  "./img/homebrew/minereon-shiny.png",
+  "./img/homebrew/minereon.png",
+  "./img/homebrew/pesteon-shiny.png",
+  "./img/homebrew/pesteon.png",
+  "./img/homebrew/rookite-shiny.png",
+  "./img/homebrew/rookite.png",
+  "./img/homebrew/specteon-shiny.png",
+  "./img/homebrew/specteon.png",
+  "./img/homebrew/terreon-shiny.png",
+  "./img/homebrew/terreon.png",
+  "./img/homebrew/toxeon-shiny.png",
+  "./img/homebrew/toxeon.png",
   "./img/items/pedra-de-sypher.png",
+  "./img/team/bsg-logo.png",
+  "./img/team/face-bug-catcher.webp",
+  "./img/team/face-green.webp",
+  "./img/team/face-harrison.webp",
+  "./img/team/face-joseph.webp",
+  "./img/team/sprites/abomasnow-mega.png",
+  "./img/team/sprites/araquanid.png",
+  "./img/team/sprites/ariados.png",
+  "./img/team/sprites/blastoise-mega.png",
+  "./img/team/sprites/butterfree.png",
+  "./img/team/sprites/clefable.png",
+  "./img/team/sprites/crobat.png",
+  "./img/team/sprites/gallade.png",
+  "./img/team/sprites/golisopod.png",
+  "./img/team/sprites/grimmsnarl.png",
+  "./img/team/sprites/heracross-mega.png",
+  "./img/team/sprites/kingambit.png",
+  "./img/team/sprites/kleavor.png",
+  "./img/team/sprites/melmetal.png",
+  "./img/team/sprites/nidoqueen.png",
+  "./img/team/sprites/sceptile-mega.png",
+  "./img/team/sprites/scizor.png",
+  "./img/team/sprites/shedinja.png",
+  "./img/team/sprites/umbreon.png",
+  "./img/team/sprites/venusaur-mega.png",
+  "./img/team/trainer-bug-catcher.webp",
+  "./img/team/trainer-green.webp",
+  "./img/team/trainer-harrison.webp",
+  "./img/team/trainer-joseph.webp",
+  "./img/team/face-giovanni.webp",
+  "./img/team/face-heitor.webp",
+  "./img/team/face-mark.webp",
+  "./img/team/face-phillip.webp",
+  "./img/team/face-sanjin.webp",
+  "./img/team/mrppks-logo.webp",
+  "./img/team/sprites/banette.png",
+  "./img/team/sprites/blaziken-mega.png",
+  "./img/team/sprites/charizard-megax.png",
+  "./img/team/sprites/dragonite.png",
+  "./img/team/sprites/eelektross.png",
+  "./img/team/sprites/garbodor.png",
+  "./img/team/sprites/garchomp.png",
+  "./img/team/sprites/gardevoir-mega.png",
+  "./img/team/sprites/gliscor.png",
+  "./img/team/sprites/milotic.png",
+  "./img/team/sprites/mismagius.png",
+  "./img/team/sprites/nidoking.png",
+  "./img/team/sprites/pidgeot.png",
+  "./img/team/sprites/raichu-alola.png",
+  "./img/team/sprites/sceptile.png",
+  "./img/team/sprites/sirfetchd.png",
+  "./img/team/sprites/snorlax.png",
+  "./img/team/sprites/sylveon-shiny.png",
+  "./img/team/sprites/vaporeon.png",
+  "./img/team/trainer-heitor.webp",
+  "./img/team/trainer-mark.webp",
+  "./img/team/trainer-phillip.webp",
+  "./img/team/trainer-sanjin.webp",
+  "./index.html",
   "./js/combat/battle-screen.js",
   "./js/combat/buff-engine.js",
   "./js/combat/core.js",
@@ -49,6 +172,8 @@ const CORE = [
   "./js/core/utils.js",
   "./js/data/inventory-data.js",
   "./js/data/pokedex-data.js",
+  "./js/data/pokemon-types.js",
+  "./js/data/sprite-forms.js",
   "./js/data/talent-presets.js",
   "./js/data/trainer-data.js",
   "./js/data/trainer-uses-data.js",
@@ -67,6 +192,7 @@ const CORE = [
   "./js/features/pokemon/manual-form.js",
   "./js/features/pokemon/party-list.js",
   "./js/features/pokemon/sheet.js",
+  "./js/features/pokemon/sprites.js",
   "./js/features/stats-bar.js",
   "./js/features/talent-modal.js",
   "./js/features/trainer-image.js",
@@ -74,6 +200,12 @@ const CORE = [
   "./js/features/traits.js",
   "./js/features/type-chart.js",
   "./js/features/type-colors.js",
+  "./js/guide/book.js",
+  "./js/guide/knowledge.js",
+  "./js/guide/local-ai.js",
+  "./js/guide/mundo-perfeito.js",
+  "./js/guide/panel.js",
+  "./js/master/capture.js",
   "./js/master/profile.js",
   "./js/master/save-load.js",
   "./js/master/session.js",
@@ -89,68 +221,63 @@ const CORE = [
   "./js/trainer/ui-init.js",
   "./js/trainer/visuals.js",
   "./js/ui/boxes.js",
+  "./js/ui/carousel.js",
   "./js/ui/dice-tray.js",
+  "./js/ui/field.js",
   "./js/ui/mobile.js",
+  "./js/ui/theme.js",
   "./js/ui/tooltip.js",
   "./js/ui/windows.js",
   "./js/wizard/random-trainer.js",
   "./js/wizard/rules.js",
   "./js/wizard/wizard.js",
-  "./wallpapers/01.jpg",
-  "./wallpapers/02.jpg",
-  "./wallpapers/03.jpg",
-  "./wallpapers/04.jpg",
-  "./wallpapers/05.jpg",
-  "./wallpapers/lista.js",
-  "./music/playlist.js"
+  "./manifest.json",
+  "./music/playlist.js",
+  "./wallpapers/lista.js"
 ];
 
-self.addEventListener("install", e => {
-  e.waitUntil(
-    caches.open(SHELL).then(c =>
-      // addAll falha se UM arquivo falhar; por isso um a um, tolerando erro
-      Promise.all(CORE.map(u => c.add(u).catch(() => {})))
-    ).then(() => self.skipWaiting())
-  );
+const appURLs = new Set(CORE.map(path => new URL(path, self.registration.scope).href));
+const offlinePage = new URL('index.html', self.registration.scope).href;
+const spriteHosts = new Set(['raw.githubusercontent.com','cdn.jsdelivr.net','pokeapi.co','play.pokemonshowdown.com']);
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(SHELL);
+    await cache.addAll(CORE.map(path => new Request(path, {cache:'reload'})));
+    await self.skipWaiting();
+  })());
 });
-
-self.addEventListener("activate", e => {
-  e.waitUntil(
-    caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k !== SHELL && k !== RUNTIME).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) {
+      if (key.startsWith('pokerpg-shell-') && key !== SHELL) await caches.delete(key);
+    }
+    await self.clients.claim();
+  })());
 });
-
-self.addEventListener("fetch", e => {
-  const req = e.request;
-  if (req.method !== "GET") return;
-  const url = new URL(req.url);
-
-  // áudio usa Range; não dá para guardar resposta parcial (206) — deixa passar direto
-  if (req.headers.has("range")) return;
-
-  // páginas: rede primeiro (pega versão nova), cai para o cache se estiver offline
-  if (req.mode === "navigate") {
-    e.respondWith(
-      fetch(req).then(r => { const cp = r.clone(); caches.open(SHELL).then(c => c.put("./index.html", cp)); return r; })
-        .catch(() => caches.match("./index.html"))
-    );
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || request.headers.has('range') || request.cache === 'no-store') return;
+  const url = new URL(request.url);
+  const isAppPage = request.mode === 'navigate' && (url.origin + url.pathname === self.registration.scope || appURLs.has(url.origin + url.pathname));
+  if (isAppPage || appURLs.has(url.href)) {
+    event.respondWith(caches.open(SHELL).then(async cache => (await cache.match(isAppPage ? offlinePage : request)) || fetch(request)));
     return;
   }
-
-  // todo o resto: cache primeiro, atualiza em segundo plano
-  e.respondWith(
-    caches.match(req).then(hit => {
-      const net = fetch(req).then(r => {
-        if (r && (r.status === 200 || r.type === "opaque")) {
-          const cp = r.clone();
-          const isLocal = url.origin === location.origin;
-          caches.open(isLocal ? SHELL : RUNTIME).then(c => c.put(req, cp)).catch(() => {});
-        }
-        return r;
-      }).catch(() => hit);
-      return hit || net;
-    })
-  );
+  const localMedia = url.origin === location.origin && /\/(wallpapers|music)\/[^/]+$/.test(url.pathname);
+  const sprite = spriteHosts.has(url.hostname) && (/^\/PokeAPI\//i.test(url.pathname)
+    || /^\/gh\/PokeAPI\//i.test(url.pathname) || url.hostname === 'play.pokemonshowdown.com');
+  const speciesInfo = url.hostname === 'pokeapi.co' && /^\/api\/v2\/pokemon\//.test(url.pathname);
+  if (!localMedia && !sprite && !speciesInfo) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(RUNTIME);
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (response.ok || response.type === 'opaque') {
+      const copy = response.clone();
+      event.waitUntil(cache.put(request, copy).catch(() => {}));
+    }
+    return response;
+  })());
 });

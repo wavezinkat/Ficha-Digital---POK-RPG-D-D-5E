@@ -707,3 +707,7 @@
   opacity: 0.3;
   cursor: not-allowed;
 }
+
+/* Metronome: sininho balançando antes de revelar o TM */
+.bell-ring{font-size:30px;color:#ffd84a;transform-origin:50% 0;animation:bellRing .9s ease-in-out infinite}
+@keyframes bellRing{0%,100%{transform:rotate(0)}15%{transform:rotate(18deg)}30%{transform:rotate(-16deg)}45%{transform:rotate(11deg)}60%{transform:rotate(-8deg)}75%{transform:rotate(4deg)}}

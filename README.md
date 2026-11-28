@@ -6,12 +6,13 @@ Abra `index.html` no navegador. Não precisa de servidor nem de build.
 
 ```
 index.html            marcação (HTML) + ordem de carregamento dos arquivos
-css/                  estilos, um arquivo por área (a ordem em index.html importa: o tema translúcido sobrescreve a base)
+css/                  estilos, um arquivo por área (a ordem em index.html importa: field.css é a última camada visual)
 js/data/              dados: pokédex, itens, mega evoluções, caminhos e buffs do treinador
 js/core/              estado global, utilitários, áudio, boot e inicialização
 js/trainer/           ficha do treinador (abas, cálculos, listas, salvar/carregar)
 js/ui/                janelas, caixas móveis, tooltip
 js/features/          inventário, Pokémon, traços, nível, usos de habilidades, chip
+js/guide/             painel do Phillip, consulta ao livro e IA opcional no aparelho
 js/wizard/            assistente de criação e treinador aleatório
 js/master/            modo Mestre
 js/combat/            combate e mega evolução
@@ -19,7 +20,7 @@ js/combat/            combate e mega evolução
 
 ## Importante
 
-Os scripts são clássicos (sem `import`/`export`) e compartilham o escopo global, exatamente como no arquivo único original.
+Os scripts da mesa são clássicos e compartilham o escopo global. A central os carrega sob demanda. A consulta ao livro carrega seus próprios dados.
 **A ordem das tags `<script>` em `index.html` é a ordem original do código e não deve ser alterada**: vários arquivos
 redefinem ou envolvem funções criadas em arquivos anteriores (ex.: `renderLists`, `openTab`, `loadJSON`).
 
@@ -38,7 +39,9 @@ As músicas ficam na pasta `music/` (veja a seção Pokédex e músicas).
 - Topo: a logo POKERPG (extrema esquerda) é o botão Início; a foto/nome/classe do treinador ficam na extrema direita.
 - `js/combat/path-extra.js`: complementos das habilidades dos caminhos no combate (Evasão Sinistra, Copiar Meowth, avisos das passivas de batalha, escolha de tipo do Armazenamento de Energia e habilidade de Muitas Faces). `mfRow()` em `ability-uses.js` injeta a habilidade escolhida em Muitas Faces nas listas de habilidades/usos.
 - Aba Seu Treinador: cartões em grade compacta; cada habilidade pode ser minimizada (só o nome) — estado em `localStorage['pokeRpgFold']` — e há "Minimizar/Expandir textos".
-- Sprites de Mega/Primal no combate: `mgImgs()` (`js/combat/battle-screen.js`) tenta Showdown (animado de costas, de frente, estático, HOME) e Serebii, com variações de grafia, antes de cair no sprite da espécie base.
+- Os sprites de espécies, formas, Mega Evoluções e Reversões Primais usam o índice de formas da PokéAPI e uma revisão fixa do repositório de sprites. A ficha oferece medidas e gritos por consulta à PokéAPI. As espécies originais da mesa têm imagens normal e shiny em `img/homebrew/`.
+- O botão **Falar com Phillip** (no modo Mestre, **Falar com Mark Kvothe**) abre a consulta local ao livro e ao catálogo. Tudo roda no navegador, sem servidor, então funciona em hospedagem estática como a Vercel. Se o navegador já tiver um modelo nativo em português, aparece a opção **IA do navegador**; nada é baixado.
+- No modo Mestre, a janela **Captura** calcula a CD (10 + SR + nível + PV÷10) e anima a Pokébola. Os limites de giros ficam em `CAP_SHAKES`, em `js/master/capture.js`.
 - `js/features/type-colors.js`: cores de tipo como nos jogos (degradê); gera `.t-<tipo>` (selos) e `tyS()` (variáveis `--c1/--c2` dos cartões `.tyc`). Golpes em grade 2x2 (`.g2`), exceto com o talento Move Extra.
 - `js/data/talent-presets.js`: talentos prontos na aba Seu Treinador (o seletor preenche o formulário).
 - Inventário: cada categoria da mochila pode ser minimizada (clique no título); estado em `localStorage['pokeRpgInvFold']`, mais "minimizar categorias/expandir".
@@ -66,3 +69,5 @@ As músicas ficam na pasta `music/` (veja a seção Pokédex e músicas).
 - **Combate**: a tela rola inteira; botões AÇÃO / MOCHILA / TROCAR / FINALIZAR ficam em uma fileira acima dos golpes; golpes em 1 coluna; sprites e caixas de PV redimensionados.
 - **Modo Mestre**: a lateral esquerda vira a fatia "Treinadores" do menu de pizza; a gaveta de treinadores abre em tela cheia.
 - **Bandeja de dados**: vira uma folha presa na parte de baixo.
+- O guia também consulta o **Livro dos Pokémon: Mundo Perfeito** (`js/guide/mundo-perfeito.js`, 1149 fichas extraídas do PDF: tipo, SR, PV, CA, atributos, habilidades, evolução, golpes por nível, TMs e Egg Moves). O arquivo só é carregado quando a pergunta cita um Pokémon.
+- **Modo escuro:** Configurar > Personalização Visual > Modo escuro. A escolha fica salva no navegador (`css/dark.css` e `js/ui/theme.js`).

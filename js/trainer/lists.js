@@ -2,14 +2,14 @@
     // --- MANIPULAÇÃO DE LISTAS ---
     function renderLists() {
         const pokeList = document.getElementById('pokemon-list');
-        pokeList.innerHTML = charData.pokemons.map((p, index) => `
+        if (!document.getElementById('pk-party')) pokeList.innerHTML = charData.pokemons.map((p, index) => `
             <div class="list-card">
                 <div class="action-btns">
                     <button class="star-btn ${p.isMain ? 'active' : ''}" onclick="toggleMain(${index})" title="Marcar como Principal"><i class="fas fa-star"></i></button>
                     <button class="edit-btn" onclick="editPokemon(${index})" title="Editar"><i class="fas fa-edit"></i></button>
                     <button class="delete-btn" onclick="removeItem('pokemons', ${index})" title="Excluir"><i class="fas fa-trash"></i></button>
                 </div>
-                <img src="${p.img || 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/132.png'}" alt="${p.name}">
+                <img loading="lazy" ${pokemonSprite(p)} alt="${esc(p.name)}">
                 <h4>${p.name}</h4>
                 <p>Nível: <strong style="color:var(--poke-blue);">${p.lvl}</strong></p>
             </div>
@@ -28,7 +28,7 @@
         `).join('');
 
         const invList = document.getElementById('inventory-list');
-        invList.innerHTML = charData.inventory.map((i, index) => `
+        if (!document.getElementById('inv-q')) invList.innerHTML = charData.inventory.map((i, index) => `
             <div class="list-card">
                 <div class="action-btns">
                     <button class="edit-btn" onclick="editInventory(${index})" title="Editar"><i class="fas fa-edit"></i></button>
@@ -41,7 +41,7 @@
         `).join('');
 
         const talentList = document.getElementById('talent-list');
-        if(talentList && charData.talents) {
+        if(talentList && charData.talents && typeof renderTalentsB !== 'function') {
             talentList.innerHTML = charData.talents.map((t, index) => `
                 <div class="list-card" style="text-align: left; padding-right: 20px;">
                     <div class="action-btns">

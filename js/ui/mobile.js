@@ -7,8 +7,9 @@
  const $$=id=>document.getElementById(id);
 
  /* ---------- 1) altura do topo -> --hdr-h (as janelas começam logo abaixo) ---------- */
- function measure(){const h=$$('hdr');if(!h)return;if(!isMob()){H.style.removeProperty('--hdr-h');return}
-  const b=Math.ceil(h.getBoundingClientRect().height);if(b>0)H.style.setProperty('--hdr-h',b+'px')}
+ function measure(){const header=$$('hdr');if(!header)return;
+  const height=Math.ceil(header.getBoundingClientRect().height);
+  if(height>0)document.body.style.setProperty('--hdr-h',height+'px')}
  if(window.ResizeObserver&&$$('hdr'))new ResizeObserver(measure).observe($$('hdr'));
  new MutationObserver(measure).observe(H,{attributes:true,attributeFilter:['class']});
  addEventListener('resize',measure);addEventListener('orientationchange',()=>setTimeout(measure,200));measure();

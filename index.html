@@ -1,16 +1,14 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#d92b3a"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
-<link rel="preconnect" href="https://play.pokemonshowdown.com" crossorigin>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#b9423e"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="PokéRPG reúne suas fichas de Pokémon 5e, equipes, combates e ferramentas de Mestre.">
+<link rel="preload" href="css/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/field/kanto.webp">
 <script>/* celular: liga html.mob (tela estreita ou celular deitado) antes de desenhar a página */(function(){var h=document.documentElement,q=matchMedia("(max-width:900px),(max-height:520px) and (pointer:coarse)");function f(){var m=q.matches;h.classList.toggle("mob",m);h.classList.toggle("land",m&&innerWidth>innerHeight)}f();addEventListener("resize",f);addEventListener("orientationchange",f)})()</script>
-<title>PokeRPG — Ficha de Treinador</title>
-<link rel="icon" href="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<title>PokéRPG · Central de aventura</title>
+<link rel="icon" href="img/field/poke-ball.png">
+<link rel="stylesheet" href="css/fontawesome.min.css">
 <link rel="stylesheet" href="css/base.css">
+<template id="game-styles">
 <link rel="stylesheet" href="css/theme-glass.css">
 <link rel="stylesheet" href="css/inventory.css">
 <link rel="stylesheet" href="css/pokemon.css">
@@ -24,6 +22,11 @@
 <link rel="stylesheet" href="css/mega.css">
 <link rel="stylesheet" href="css/theme-pokemon.css">
 <link rel="stylesheet" href="css/mobile.css">
+<link rel="stylesheet" href="css/capture.css">
+</template>
+<link id="field-style" rel="stylesheet" href="css/field.css">
+<link rel="stylesheet" href="css/dark.css">
+<script src="js/ui/theme.js"></script>
 </head><body>
 
     <section id="tab-main" class="win hide"><header class="bar"><i class="fas fa-id-card"></i><b>Principal</b><button onclick="closeTab('tab-main')" title="Fechar"><i class="fas fa-xmark"></i></button></header><div class="wb">
@@ -31,7 +34,7 @@
         
         <div class="grid-2">
             <div>
-                <img src="" id="char-avatar-preview" class="avatar-img" alt="Avatar" onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/132.png'">
+                <img id="char-avatar-preview" class="avatar-img" alt="Avatar" onerror="if(this.getAttribute('src')!=='img/field/132.png')this.src='img/field/132.png'">
                 <div class="input-group">
                     <label><i class="fas fa-image"></i> URL da Imagem do Personagem:</label>
                     <input type="text" id="char-img" placeholder="https://link-da-imagem.com/img.jpg" onchange="updateCharImage()">
@@ -121,7 +124,7 @@
     <section id="tab-pokemon" class="win hide"><header class="bar"><i class="fas fa-paw"></i><b>Pokémons</b><button onclick="closeTab('tab-pokemon')" title="Fechar"><i class="fas fa-xmark"></i></button></header><div class="wb">
         
         
-        <p><em>Nota: Seu nível de treinador é calculado com base na <b>SOMA</b> dos níveis dos Pokémons Principais marcados com a estrela (<i class="fas fa-star" style="color: #ffcb05;"></i>)!<br>
+        <p><em>A estrela (<i class="fas fa-star" style="color: #ffcb05;"></i>) marca os Pokémon da equipe principal. Ajuste o nível do treinador na barra de status conforme a progressão da sua mesa.<br>
         Limite de Principais na Party: Nv 1-4 (<b>3</b>) | Nv 5-9 (<b>4</b>) | Nv 10-14 (<b>5</b>) | Nv 15-20 (<b>6</b>)</em></p>
         <div class="card" style="margin-bottom: 25px;">
             <div class="grid-4">
@@ -176,6 +179,7 @@
                     <input type="text" id="bg-url" placeholder="https://..." onchange="updateBackground()">
                     <small style="color:#666; display:block; margin-top:5px;">Deixe em branco para usar o fundo da aventura padrão.</small>
                 </div>
+                <label class="dark-switch"><input type="checkbox" id="dark-mode" onchange="setDarkMode(this.checked)"><span class="track"></span><span><i class="fas fa-moon"></i> Modo escuro</span></label>
             </div>
             <div class="card">
                 <h3><i class="fas fa-database"></i> Computador do Bill (Dados)</h3>
@@ -205,7 +209,7 @@
         <div class="dynamic-list" id="achievement-list"></div>
     </div>
 <header id="hdr">
-<div id="top"><button class="logo" id="logo" onclick="goHome()" title="Voltar ao início"><i class="fas fa-circle-dot"></i> POKERPG</button>
+<div id="top"><button class="logo" id="logo" onclick="goHome()" title="Voltar ao início"><span class="field-ball" aria-hidden="true"></span> PokéRPG</button>
 <button class="tbn dicebtn" id="dicebtn" onclick="diceToggle()" title="Bandeja de dados"><i class="fas fa-dice-d20"></i></button>
 <span class="grow"></span>
 <button class="tbn" onclick="saveToCache();sfx('ok')" title="Salvar no navegador"><i class="fas fa-floppy-disk"></i><span>Salvar rápido</span></button>
@@ -214,11 +218,151 @@
 </div>
 <div id="statbar"><span id="level-badge">Nv <b id="display-trainer-level">1</b> · Prof +<b id="display-prof-bonus">2</b></span><button id="tlup" onclick="trainerLvlDlg()" title="Subir nível do treinador"><i class="fas fa-arrow-up"></i></button></div>
 </header>
-<aside id="rail"><nav id="dock"></nav></aside>
-<div id="start" class="ov"><div class="hero"><div class="ball"></div><h1>POKERPG</h1><p>Ficha de treinador · Pokémon 5e</p>
-<div class="row"><button class="big" onclick="wizOpen()"><i class="fas fa-plus"></i> Novo treinador</button><button class="big dice" title="Treinador aleatório" onclick="diceAsk()"><i class="fas fa-dice-d20"></i></button></div>
-<div class="row"><button class="big alt" onclick="libOpen()"><i class="fas fa-folder-open"></i> Treinador existente</button></div><div class="row"><button class="big gm" onclick="masterEntry()"><i class="fas fa-crown"></i> Entrar como Mestre</button></div><div class="party"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/25.gif" alt="" onerror="this.remove()"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/6.gif" alt="" onerror="this.remove()"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/3.gif" alt="" onerror="this.remove()"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/9.gif" alt="" onerror="this.remove()"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/94.gif" alt="" onerror="this.remove()"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/143.gif" alt="" onerror="this.remove()"></div></div></div></div>
+<aside id="rail"><nav id="dock" aria-label="Abas da mesa"></nav></aside>
+<main id="start" class="ov" aria-label="Central de aventura">
+  <header class="field-header"><div class="field-nav">
+    <a href="#central" class="field-brand"><span class="field-ball" aria-hidden="true"></span>PokéRPG</a>
+    <nav class="field-links" aria-label="Central de aventura">
+      <a href="#central" aria-current="page">Central</a>
+      <button type="button" data-entry="library">Biblioteca</button>
+      <button type="button" data-extra>Guia de regras</button>
+    </nav>
+    <button type="button" id="field-audio" class="field-audio" aria-label="Silenciar áudio"><i class="fas fa-volume-high" aria-hidden="true"></i><span>Som ligado</span></button>
+  </div></header>
+  <div id="central" class="field-page">
+    <section class="field-hero" aria-labelledby="field-title">
+      <img class="field-scene" src="img/field/kanto.webp" width="1280" height="720" alt="Pikachu descansa em uma fonte termal nas montanhas." fetchpriority="high">
+      <div class="field-hero-copy">
+        <div class="field-kicker"><span></span> SISTEMA POKÉMON 5E</div>
+        <h1 id="field-title">Central de<br>aventura<span>.</span></h1>
+        <p>Crie sua ficha, reúna sua equipe e leve o mundo Pokémon para a sua mesa.</p>
+        <div class="field-actions">
+          <button type="button" class="field-primary" data-entry="new"><i class="fas fa-plus"></i> Novo treinador</button>
+          <button type="button" class="field-secondary" data-entry="library"><i class="fas fa-folder-open"></i> Carregar ficha</button>
+        </div>
+      </div>
+      <span class="field-sighting"><i class="fas fa-bolt"></i> Nº 0025 <b>Pikachu</b></span>
+    </section>
+    <section aria-labelledby="field-tools"><h2 class="field-heading" id="field-tools">Ferramentas da mesa</h2>
+      <div class="field-tools">
+        <button type="button" class="field-tool master-tool" data-entry="master"><span class="tool-art"><img src="img/field/master-ball.png" alt=""></span><span><strong>Modo Mestre</strong><small>Gerencie a mesa e os encontros.</small></span></button>
+        <button type="button" class="field-tool random-tool" data-entry="random"><span class="tool-art"><img src="img/field/rare-candy.png" alt=""></span><span><strong>Treinador aleatório</strong><small>Gere uma ficha para jogar.</small></span></button>
+        <button type="button" class="field-tool guide-tool" data-extra><span class="tool-art"><img src="img/field/town-map.png" alt=""></span><span><strong>Guia de regras</strong><small>Consulte o livro com o Phillip.</small></span></button>
+      </div>
+    </section>
+    <section aria-labelledby="field-party"><div class="field-section-head"><h2 class="field-heading" id="field-party">Melhores treinadores</h2><span class="field-mono">TIMES EM DESTAQUE</span></div>
+      <div class="tc" id="trainer-carousel" role="region" aria-roledescription="carrossel" aria-label="Melhores treinadores e seus times">
+        <div class="tc-viewport"><div class="tc-track">
+          <article class="tc-slide" style="--accent:#e88d56" role="group" aria-roledescription="slide" aria-label="1 de 10: Phillip">
+            <div class="tc-who"><img class="tc-art" src="img/team/trainer-phillip.webp" width="640" height="960" alt="Arte de Phillip" loading="eager" decoding="async"></div>
+            <div class="tc-body"><span class="field-mono tc-eye">Nº 1 · TREINADOR</span><h3>Phillip</h3><p class="tc-title">O campeão</p><p class="tc-desc">Phillip, da cidade de Pallet, é o atual campeão da Liga Pokémon de Kanto/Johto e um dos treinadores mais fortes do mundo hoje, além de ser, claro, membro da famosa equipe MR.PPKS.</p>
+              <div class="tc-team">
+                <button type="button" class="tc-mon" data-species="Blaziken" aria-label="Consultar Mega-Blaziken no guia"><img src="img/team/sprites/blaziken-mega.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Mega-Blaziken</strong></button>
+                <button type="button" class="tc-mon" data-species="Snorlax" aria-label="Consultar Snorlax no guia"><img src="img/team/sprites/snorlax.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Snorlax</strong></button>
+                <button type="button" class="tc-mon" data-species="Sceptile" aria-label="Consultar Sceptile no guia"><img src="img/team/sprites/sceptile.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Sceptile</strong></button>
+                <button type="button" class="tc-mon" data-species="Nidoking" aria-label="Consultar Nidoking no guia"><img src="img/team/sprites/nidoking.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Nidoking</strong></button>
+                <button type="button" class="tc-mon" data-species="Garchomp" aria-label="Consultar Garchomp no guia"><img src="img/team/sprites/garchomp.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Garchomp</strong></button>
+              </div></div></article>
+          <article class="tc-slide" style="--accent:#c56bb8" role="group" aria-roledescription="slide" aria-label="2 de 10: Kvothe">
+            <div class="tc-who"><img class="tc-art" data-src="img/team/trainer-mark.webp" width="640" height="960" alt="Arte de Kvothe" loading="lazy" decoding="async"></div>
+            <div class="tc-body"><span class="field-mono tc-eye">Nº 2 · TREINADOR</span><h3>Kvothe</h3><p class="tc-title">O Bardo</p><p class="tc-desc">Mark Kvothe é uma presença misteriosa e brincalhona do MR.PPKS. Aparece aleatoriamente pelos lugares, contando histórias e cantando canções com seus Pokémon e instrumentos musicais. Por algum motivo desconhecido, tem um forte desejo por armas de fogo.</p>
+              <div class="tc-team">
+                <button type="button" class="tc-mon" data-species="Gardevoir" aria-label="Consultar Mega Gardevoir no guia"><img data-src="img/team/sprites/gardevoir-mega.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Mega Gardevoir</strong></button>
+                <button type="button" class="tc-mon" data-species="Garbodor" aria-label="Consultar Garbodor no guia"><img data-src="img/team/sprites/garbodor.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Garbodor</strong></button>
+                <button type="button" class="tc-mon" data-species="Mismagius" aria-label="Consultar Mismagius no guia"><img data-src="img/team/sprites/mismagius.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Mismagius</strong></button>
+                <button type="button" class="tc-mon" data-species="Sylveon" aria-label="Consultar Sylveon no guia"><img data-src="img/team/sprites/sylveon-shiny.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Sylveon</strong></button>
+                <button type="button" class="tc-mon" data-species="Milotic" aria-label="Consultar Milotic no guia"><img data-src="img/team/sprites/milotic.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Milotic</strong></button>
+              </div></div></article>
+          <article class="tc-slide" style="--accent:#4fc3c7" role="group" aria-roledescription="slide" aria-label="3 de 10: Sanjin">
+            <div class="tc-who"><img class="tc-art" data-src="img/team/trainer-sanjin.webp" width="640" height="960" alt="Arte de Sanjin" loading="lazy" decoding="async"></div>
+            <div class="tc-body"><span class="field-mono tc-eye">Nº 3 · TREINADOR</span><h3>Sanjin</h3><p class="tc-title">A estrela</p><p class="tc-desc">Vinstone Sanjin é o filho herdeiro da família Vinstone, dona de vários hotéis luxuosos de Kanto. Além de integrante do MR.PPKS, é oficialmente o líder de ginásio da cidade de Vermilion. Já venceu a Liga Pokémon, mas decidiu continuar como líder de ginásio.</p>
+              <div class="tc-team">
+                <button type="button" class="tc-mon" data-species="Blastoise" aria-label="Consultar Mega-Blastoise no guia"><img data-src="img/team/sprites/blastoise-mega.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Mega-Blastoise</strong></button>
+                <button type="button" class="tc-mon" data-species="Raichu de Alola" aria-label="Consultar Raichu-Alola no guia"><img data-src="img/team/sprites/raichu-alola.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Raichu-Alola</strong></button>
+                <button type="button" class="tc-mon" data-species="Sirfetch'd" aria-label="Consultar Sirfetch’d no guia"><img data-src="img/team/sprites/sirfetchd.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Sirfetch’d</strong></button>
+                <button type="button" class="tc-mon" data-species="Gliscor" aria-label="Consultar Gliscor no guia"><img data-src="img/team/sprites/gliscor.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Gliscor</strong></button>
+                <button type="button" class="tc-mon" data-species="Dragonite" aria-label="Consultar Dragonite no guia"><img data-src="img/team/sprites/dragonite.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Dragonite</strong></button>
+              </div></div></article>
+          <article class="tc-slide" style="--accent:#6eb4ee" role="group" aria-roledescription="slide" aria-label="4 de 10: Heitor">
+            <div class="tc-who"><img class="tc-art" data-src="img/team/trainer-heitor.webp" width="640" height="960" alt="Arte de Heitor" loading="lazy" decoding="async"></div>
+            <div class="tc-body"><span class="field-mono tc-eye">Nº 4 · TREINADOR</span><h3>Heitor</h3><p class="tc-title">O Príncipe</p><p class="tc-desc">Heitor Stone é filho de Steven Stone, campeão da região de Hoenn, e um dos treinadores mais fortes de Kanto/Johto. É conhecido como o rival direto de Phillip e é o membro mais famoso do MR.PPKS em todo o mundo, por ser filho de um campeão e muito midiático. Ajuda treinadores iniciantes e age de forma proativa para resolver os problemas dos outros.</p>
+              <div class="tc-team">
+                <button type="button" class="tc-mon" data-species="Charizard" aria-label="Consultar Mega Charizard X no guia"><img data-src="img/team/sprites/charizard-megax.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Mega Charizard X</strong></button>
+                <button type="button" class="tc-mon" data-species="Eelektross" aria-label="Consultar Eelektross no guia"><img data-src="img/team/sprites/eelektross.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Eelektross</strong></button>
+                <button type="button" class="tc-mon" data-species="Vaporeon" aria-label="Consultar Vaporeon no guia"><img data-src="img/team/sprites/vaporeon.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Vaporeon</strong></button>
+                <button type="button" class="tc-mon" data-species="Pidgeot" aria-label="Consultar Pidgeot no guia"><img data-src="img/team/sprites/pidgeot.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Pidgeot</strong></button>
+                <button type="button" class="tc-mon" data-species="Banette" aria-label="Consultar Banette no guia"><img data-src="img/team/sprites/banette.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Banette</strong></button>
+              </div></div></article>
+          <article class="tc-slide" data-profile="green" style="--accent:#81cc93" role="group" aria-roledescription="slide" aria-label="5 de 10: Green">
+            <div class="tc-who"><img class="tc-art" data-src="img/team/trainer-green.webp" width="640" height="960" alt="Arte de Green" loading="lazy" decoding="async"></div>
+            <div class="tc-body"><span class="field-mono tc-eye">Nº 5 · TREINADORA</span><h3>Green</h3><p class="tc-title">A Traiçoeira</p><p class="tc-desc">Green cresceu com pouco dinheiro em Kanto e aprendeu a tirar proveito do jeito doce com que se apresenta. Há treinadores que lhe dão dinheiro quando ela sorri. Outros chegam a deixá-la vencer uma batalha. Quem leva a batalha a sério descobre que ela também sabe lutar. Green costuma terminar a Liga Pokémon entre os primeiros e entrou para o BSG de olho na fama nas redes sociais.</p>
+              <div class="tc-team">
+                <button type="button" class="tc-mon" data-species="Venusaur" aria-label="Consultar Mega-Venusaur no guia"><img data-src="img/team/sprites/venusaur-mega.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Mega-Venusaur</strong></button>
+                <button type="button" class="tc-mon" data-species="Clefable" aria-label="Consultar Clefable no guia"><img data-src="img/team/sprites/clefable.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Clefable</strong></button>
+                <button type="button" class="tc-mon" data-species="Melmetal" aria-label="Consultar Melmetal no guia"><img data-src="img/team/sprites/melmetal.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Melmetal</strong></button>
+                <button type="button" class="tc-mon" data-species="Nidoqueen" aria-label="Consultar Nidoqueen no guia"><img data-src="img/team/sprites/nidoqueen.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Nidoqueen</strong></button>
+                <button type="button" class="tc-mon" data-species="Ditto" aria-label="Consultar Ditto no guia"><img data-src="img/field/132.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Ditto</strong></button>
+              </div></div></article>
+          <article class="tc-slide" data-profile="harrison" style="--accent:#d9a65b" role="group" aria-roledescription="slide" aria-label="6 de 10: Harrison">
+            <div class="tc-who"><img class="tc-art" data-src="img/team/trainer-harrison.webp" width="640" height="960" alt="Arte de Harrison" loading="lazy" decoding="async"></div>
+            <div class="tc-body"><span class="field-mono tc-eye">Nº 6 · TREINADOR</span><h3>Harrison</h3><p class="tc-title">A Lâmina do Êxodo</p><p class="tc-desc">Harrison desafia sozinho os ginásios de Johto e acumula longas sequências de vitórias. Só treina Pokémon que têm lâminas, e enfrentar qualquer um deles no espaço de um ginásio exige coragem. Entrou no BSG para reforçar o time nas batalhas e dar mais visibilidade à equipe em Johto. Em algumas regiões, graças a Harrison, o BSG já é mais conhecido que o MR.PPKS.</p>
+              <div class="tc-team">
+                <button type="button" class="tc-mon" data-species="Kleavor" aria-label="Consultar Kleavor no guia"><img data-src="img/team/sprites/kleavor.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Kleavor</strong></button>
+                <button type="button" class="tc-mon" data-species="Sceptile" aria-label="Consultar Mega-Sceptile no guia"><img data-src="img/team/sprites/sceptile-mega.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Mega-Sceptile</strong></button>
+                <button type="button" class="tc-mon" data-species="Scizor" aria-label="Consultar Scizor no guia"><img data-src="img/team/sprites/scizor.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Scizor</strong></button>
+                <button type="button" class="tc-mon" data-species="Kingambit" aria-label="Consultar Kingambit no guia"><img data-src="img/team/sprites/kingambit.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Kingambit</strong></button>
+                <button type="button" class="tc-mon" data-species="Gallade" aria-label="Consultar Gallade no guia"><img data-src="img/team/sprites/gallade.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Gallade</strong></button>
+              </div></div></article>
+          <article class="tc-slide" data-profile="joseph" style="--accent:#bc89ce" role="group" aria-roledescription="slide" aria-label="7 de 10: Joseph">
+            <div class="tc-who"><img class="tc-art" data-src="img/team/trainer-joseph.webp" width="640" height="960" alt="Arte de Joseph" loading="lazy" decoding="async"></div>
+            <div class="tc-body"><span class="field-mono tc-eye">Nº 7 · TREINADOR</span><h3>Joseph</h3><p class="tc-title">O Redimido</p><p class="tc-desc">Joseph apareceu de surpresa em um ginásio para batalhar ao lado de Phillip. Os dois se entenderam tão bem em combate que a parceria tornou o novato conhecido. Hoje é fácil reconhecer o treinador do BSG pela máscara de olhos enormes e pelos rasgos nas calças. O motivo de ele nunca tirar a máscara continua um mistério.</p>
+              <div class="tc-team">
+                <button type="button" class="tc-mon" data-species="Abomasnow" aria-label="Consultar Mega-Abomasnow no guia"><img data-src="img/team/sprites/abomasnow-mega.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Mega-Abomasnow</strong></button>
+                <button type="button" class="tc-mon" data-species="Crobat" aria-label="Consultar Crobat no guia"><img data-src="img/team/sprites/crobat.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Crobat</strong></button>
+                <button type="button" class="tc-mon" data-species="Shedinja" aria-label="Consultar Shedinja no guia"><img data-src="img/team/sprites/shedinja.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Shedinja</strong></button>
+                <button type="button" class="tc-mon" data-species="Umbreon" aria-label="Consultar Umbreon no guia"><img data-src="img/team/sprites/umbreon.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Umbreon</strong></button>
+                <button type="button" class="tc-mon" data-species="Grimmsnarl" aria-label="Consultar Grimmsnarl no guia"><img data-src="img/team/sprites/grimmsnarl.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Grimmsnarl</strong></button>
+              </div></div></article>
+          <article class="tc-slide" data-profile="bug-catcher" style="--accent:#b1ca6f" role="group" aria-roledescription="slide" aria-label="8 de 10: Bug Catcher">
+            <div class="tc-who"><img class="tc-art" data-src="img/team/trainer-bug-catcher.webp" width="640" height="960" alt="Arte de Bug Catcher" loading="lazy" decoding="async"></div>
+            <div class="tc-body"><span class="field-mono tc-eye">Nº 8 · TREINADOR</span><h3>Bug Catcher</h3><p class="tc-title">O Inseto-Maníaco</p><p class="tc-desc">O membro mais forte do BSG só treina Pokémon do tipo Inseto. Presença constante no circuito de ginásios, Bug Catcher costuma terminar a Liga Pokémon de Kanto entre os primeiros colocados. Quem só o conhece pela propaganda do MR.PPKS talvez se surpreenda com esses resultados. De tanto chamá-lo de “Bagre Catcher” e de “buxa”, a equipe rival deu ao treinador uma fama que ele não merece.</p>
+              <div class="tc-team">
+                <button type="button" class="tc-mon" data-species="Ariados" aria-label="Consultar Ariados no guia"><img data-src="img/team/sprites/ariados.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Ariados</strong></button>
+                <button type="button" class="tc-mon" data-species="Heracross" aria-label="Consultar Mega-Heracross no guia"><img data-src="img/team/sprites/heracross-mega.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Mega-Heracross</strong></button>
+                <button type="button" class="tc-mon" data-species="Araquanid" aria-label="Consultar Araquanid no guia"><img data-src="img/team/sprites/araquanid.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Araquanid</strong></button>
+                <button type="button" class="tc-mon" data-species="Golisopod" aria-label="Consultar Golisopod no guia"><img data-src="img/team/sprites/golisopod.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Golisopod</strong></button>
+                <button type="button" class="tc-mon" data-species="Butterfree" aria-label="Consultar Butterfree no guia"><img data-src="img/team/sprites/butterfree.png" width="96" height="96" loading="lazy" decoding="async" alt=""><strong>Butterfree</strong></button>
+              </div></div></article>
+          <article class="tc-slide tc-crew" style="--accent:#8aa4ff" role="group" aria-roledescription="slide" aria-label="9 de 10: MR.PPKS">
+            <div class="tc-who"><img class="tc-art tc-logo" data-src="img/team/mrppks-logo.webp" width="352" height="840" alt="Símbolo do MR.PPKS" loading="lazy" decoding="async"></div>
+            <div class="tc-body"><span class="field-mono tc-eye">Nº 9 · EQUIPE</span><h3>MR.PPKS</h3><p class="tc-title">A marca dos heróis</p><p class="tc-desc">MR.PPKS é uma equipe de treinadores Pokémon, mas não funciona exatamente como uma equipe: são treinadores midiáticos que usam o MR.PPKS como uma “marca” para autopromover o grupo de heróis que derrotou a Nova Equipe Rocket. A pessoa por trás dela é nada menos que Giovanni, um homem redimido que orquestrou o plano para salvar o mundo das garras do mal.</p>
+              <div class="tc-boss"><img data-src="img/team/face-giovanni.webp" alt="Giovanni" loading="lazy" decoding="async"><span><strong>Giovanni</strong><small>O homem por trás da marca</small></span></div>
+              <div class="tc-members">
+                <button type="button" class="tc-member" data-go="0" style="--accent:#e88d56" aria-label="Ver Phillip"><img data-src="img/team/face-phillip.webp" alt="" loading="lazy" decoding="async"><strong>Phillip</strong></button>
+                <button type="button" class="tc-member" data-go="1" style="--accent:#c56bb8" aria-label="Ver Kvothe"><img data-src="img/team/face-mark.webp" alt="" loading="lazy" decoding="async"><strong>Kvothe</strong></button>
+                <button type="button" class="tc-member" data-go="2" style="--accent:#4fc3c7" aria-label="Ver Sanjin"><img data-src="img/team/face-sanjin.webp" alt="" loading="lazy" decoding="async"><strong>Sanjin</strong></button>
+                <button type="button" class="tc-member" data-go="3" style="--accent:#6eb4ee" aria-label="Ver Heitor"><img data-src="img/team/face-heitor.webp" alt="" loading="lazy" decoding="async"><strong>Heitor</strong></button>
+              </div></div></article>
+          <article class="tc-slide tc-crew" data-profile="bsg" style="--accent:#70c5ac" role="group" aria-roledescription="slide" aria-label="10 de 10: BSG">
+            <div class="tc-who"><img class="tc-art tc-logo tc-bsg-logo" data-src="img/team/bsg-logo.png" width="669" height="373" alt="Escudo do BSG com Gyarados e a inscrição Bagre Saint-Gyarados" loading="lazy" decoding="async"></div>
+            <div class="tc-body"><span class="field-mono tc-eye">Nº 10 · EQUIPE</span><h3>BSG</h3><p class="tc-title">Bagre Saint-Gyarados</p><p class="tc-desc">O BSG reúne Bug Catcher, Green, Harrison e Joseph. A equipe disputa os holofotes com o MR.PPKS, dos ginásios de Johto à Liga Pokémon de Kanto.</p>
+              <div class="tc-boss tc-founder"><b aria-hidden="true">?</b><small>A pessoa por trás da criação desta equipe ainda não foi identificada.</small></div>
+              <div class="tc-members">
+                <button type="button" class="tc-member" data-go="7" style="--accent:#b1ca6f" aria-label="Ver Bug Catcher"><img data-src="img/team/face-bug-catcher.webp" alt="" loading="lazy" decoding="async"><strong>Bug Catcher</strong></button>
+                <button type="button" class="tc-member" data-go="4" style="--accent:#81cc93" aria-label="Ver Green"><img data-src="img/team/face-green.webp" alt="" loading="lazy" decoding="async"><strong>Green</strong></button>
+                <button type="button" class="tc-member" data-go="5" style="--accent:#d9a65b" aria-label="Ver Harrison"><img data-src="img/team/face-harrison.webp" alt="" loading="lazy" decoding="async"><strong>Harrison</strong></button>
+                <button type="button" class="tc-member" data-go="6" style="--accent:#bc89ce" aria-label="Ver Joseph"><img data-src="img/team/face-joseph.webp" alt="" loading="lazy" decoding="async"><strong>Joseph</strong></button>
+              </div></div></article>
+        </div></div>
+        <div class="tc-ctl"><button type="button" class="tc-nav" data-dir="-1" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button><div class="tc-dots" role="tablist" aria-label="Escolher slide"></div><button type="button" class="tc-nav" data-dir="1" aria-label="Próximo"><i class="fas fa-chevron-right"></i></button><button type="button" class="tc-play" aria-label="Pausar rotação"><i class="fas fa-pause"></i></button></div>
+      </div>
+    </section>
+    <footer class="field-footer"><span class="field-brand-mini"><span class="field-ball" aria-hidden="true"></span>PokéRPG</span><span>Pokémon 5e · Companheiro de mesa</span></footer>
+  </div>
+</main>
+<button type="button" id="extra-trigger" class="extra-trigger" aria-controls="extra-panel" aria-expanded="false" aria-label="Conversar com o Phillip"><img src="img/field/extra.webp" width="44" height="44" alt=""><span>Falar com Phillip</span></button>
 <div id="wiz" class="ov hide"></div><div id="dlg" class="ov hide"></div><div id="toast"></div>
+<template id="game-scripts">
 <script src="js/data/pokedex-data.js"></script>
 <script src="js/data/trainer-data.js"></script>
 <script src="js/core/state.js"></script>
@@ -239,7 +383,10 @@
 <script src="js/core/music.js"></script>
 <script src="js/data/inventory-data.js"></script>
 <script src="js/features/inventory.js"></script>
+<script src="js/data/pokemon-types.js"></script>
 <script src="js/features/pokemon/core.js"></script>
+<script src="js/data/sprite-forms.js"></script>
+<script src="js/features/pokemon/sprites.js"></script>
 <script src="js/features/type-colors.js"></script>
 <script src="js/features/type-chart.js"></script>
 <script src="js/features/pokemon/creation.js"></script>
@@ -272,6 +419,7 @@
 <script src="js/master/sidebar.js"></script>
 <script src="js/master/wild-pokemon.js"></script>
 <script src="js/master/wild-window.js"></script>
+<script src="js/master/capture.js"></script>
 <script src="js/features/pokedex.js"></script>
 <script src="js/master/save-load.js"></script>
 <script src="js/core/library.js"></script>
@@ -291,5 +439,9 @@
 <script src="js/combat/init.js"></script>
 <script src="js/ui/dice-tray.js"></script>
 <script src="js/ui/mobile.js"></script>
+</template>
+<script src="js/ui/field.js"></script>
+<script src="js/ui/carousel.js"></script>
+<script src="js/guide/panel.js"></script>
 <script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
 </body></html>
