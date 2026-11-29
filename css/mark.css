@@ -1,0 +1,19 @@
+/* css/mark.css — Mark Kvothe: automação no painel de conversa (modo Mestre) */
+.mk-card .mk-steps { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13.5px; line-height: 1.35; }
+.mk-card .mk-steps li { padding: 5px 0; border-top: 1px solid #e1e7df; overflow-wrap: anywhere; }
+.mk-card .mk-steps li:first-child { border-top: 0; }
+.mk-card .mk-steps li.ok b { color: #2b7a47; }
+.mk-card .mk-steps li.err b { color: #b94139; }
+.mk-act { display: flex; gap: 6px; margin-top: 9px; }
+.mk-btn { font: 600 13px Outfit, sans-serif; border: 0; border-radius: 7px; padding: 6px 12px; background: #b94139; color: #fff; cursor: pointer; }
+.mk-btn.alt { background: #e4eee4; color: #344c3c; border: 1px solid #b9c8bc; }
+.mk-btn:hover { filter: brightness(1.06); }
+.mk-set label { display: block; margin: 7px 0 2px; font-size: 12.5px; }
+.mk-set label.mk-ck { display: flex; gap: 6px; align-items: center; }
+.mk-set select, .mk-set input[type=password] { display: block; width: 100%; box-sizing: border-box; margin-top: 3px; padding: 6px 8px; border: 1px solid #b6c5b9; border-radius: 6px; background: #fff; color: #243830; font: 14px Outfit, sans-serif; }
+.mk-set [data-state] { margin-left: 6px; }
+.mk-chip { border-style: dashed !important; }
+html.dark .mk-card .mk-steps li { border-top-color: #3a4e54; }
+html.dark .mk-card .mk-steps li.ok b { color: #6fd39a; }
+html.dark .mk-btn.alt { background: #2a3b42; color: #d5e3dd; border-color: #40565c; }
+html.dark .mk-set select, html.dark .mk-set input[type=password] { background: #111b1f; color: #e5eeea; border-color: #3d5258; }

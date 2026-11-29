@@ -1,5 +1,5 @@
 /* Cache versionado da mesa. Músicas, papéis de parede e sprites remotos entram conforme o uso. */
-const SHELL = "pokerpg-shell-field-light-v1";
+const SHELL = "pokerpg-shell-field-light-v3";
 const RUNTIME = "pokerpg-runtime-v2";
 const CORE = [
   "./css/base.css",
@@ -9,9 +9,11 @@ const CORE = [
   "./css/dark.css",
   "./css/fa-solid-900.woff2",
   "./css/field.css",
+  "./css/folders.css",
   "./css/fontawesome.min.css",
   "./css/inventory.css",
   "./css/master.css",
+  "./css/mark.css",
   "./css/mega.css",
   "./css/mobile.css",
   "./css/outfit.woff2",
@@ -206,6 +208,11 @@ const CORE = [
   "./js/guide/mundo-perfeito.js",
   "./js/guide/panel.js",
   "./js/master/capture.js",
+  "./js/master/folders.js",
+  "./js/master/pk-transfer.js",
+  "./js/master/mark-actions.js",
+  "./js/master/mark-parser.js",
+  "./js/master/mark-ui.js",
   "./js/master/profile.js",
   "./js/master/save-load.js",
   "./js/master/session.js",

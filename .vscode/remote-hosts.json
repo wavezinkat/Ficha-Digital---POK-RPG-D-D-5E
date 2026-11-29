@@ -1,0 +1,13 @@
+{
+  "defaultHost": "Lya",
+  "hosts": [
+    {
+      "name": "Lya",
+      "protocol": "sftp",
+      "host": "3030",
+      "username": "lya",
+      "port": 22,
+      "sshConfig": "lya@3030:22"
+    }
+  ]
+}

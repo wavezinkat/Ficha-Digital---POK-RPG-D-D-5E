@@ -1,0 +1,9 @@
+{
+  "configs": [
+    {
+      "host": "3030",
+      "username": "lya",
+      "port": 22
+    }
+  ]
+}

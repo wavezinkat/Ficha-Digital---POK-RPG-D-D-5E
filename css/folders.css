@@ -1,0 +1,41 @@
+/* css/folders.css — Modo Mestre: pastas de treinadores (gaveta da esquerda) */
+#drawer .fdr { margin-bottom: 10px; border-radius: 14px; border: 1.5px dashed rgba(180, 205, 242, 0.22); background: rgba(255, 255, 255, 0.035); transition: background .16s, border-color .16s; }
+#drawer .fdr.over { border-color: var(--gold); background: rgba(255, 212, 59, 0.12); }
+body.fd-dragging #drawer .fdr { border-color: rgba(255, 212, 59, 0.45); }
+#drawer .fdh { display: flex; align-items: center; gap: 8px; padding: 8px 10px; cursor: pointer; user-select: none; color: #e6eefb; }
+#drawer .fdh.static { cursor: default; opacity: .8; }
+#drawer .fdh b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; }
+#drawer .fd-ch { font-size: 10px; transition: transform .16s; color: #a9bcd9; }
+#drawer .fdr.open > .fdh .fd-ch { transform: rotate(90deg); }
+#drawer .fd-ic { color: var(--gold); width: 18px; text-align: center; }
+#drawer .fd-n { font-size: 11px; background: rgba(255, 255, 255, 0.12); border-radius: 99px; padding: 1px 8px; color: #cfe0f8; }
+#drawer .fd-b { display: flex; gap: 3px; }
+#drawer .fd-b button { border: 0; width: 26px; height: 26px; border-radius: 8px; background: rgba(255, 255, 255, 0.09); color: #dbe7f8; font-size: 11px; }
+#drawer .fd-b button:hover { background: rgba(255, 255, 255, 0.2); }
+#drawer .fd-b button.delete-btn:hover { background: var(--red); }
+#drawer .fdb { padding: 0 8px 4px; }
+#drawer .fdb .tcard { margin-bottom: 6px; }
+#drawer .tcard[draggable="true"] { cursor: grab; }
+#drawer .tcard[draggable="true"]:active { cursor: grabbing; }
+.fd-gh { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; font-size: 12.5px; font-weight: 700; color: var(--gold); }
+.fd-gh .lnk { margin-left: auto; }
+html.mob #drawer .fd-b button { width: 34px; height: 34px; }
+
+/* aviso de apagar + botão Desfazer (15 s) */
+.fd-warn ul { margin: 6px 0 10px 18px; padding: 0; max-height: 34vh; overflow: auto; }
+.fd-warn li { margin: 2px 0; }
+.btn.fd-danger { background: var(--red); border-color: var(--red); color: #fff; }
+#fd-undo { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9999; display: flex; flex-direction: column; gap: 8px; align-items: center; width: min(460px, 94vw); pointer-events: none; }
+.fd-ut { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 11px 14px 14px; border-radius: 12px; background: #1d2733; color: #f2f6fc; box-shadow: 0 8px 28px rgba(0, 0, 0, .4); pointer-events: auto; font-size: 14px; }
+.fd-ut span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.fd-ub { flex: none; border: 0; border-radius: 8px; padding: 7px 12px; background: var(--gold); color: #1a1a1a; font-weight: 700; cursor: pointer; }
+.fd-ub:hover { filter: brightness(1.08); }
+.fd-bar { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--gold); transform-origin: left; animation: fd-count linear forwards; }
+@keyframes fd-count { from { transform: scaleX(1) } to { transform: scaleX(0) } }
+
+/* arrastar Pokémon para um treinador / perfil Selvagem com aba Pokémon */
+body.fd-pk-dragging #drawer .tcard { outline: 2px dashed rgba(255, 212, 59, .55); outline-offset: -2px; }
+#drawer .tcard.fd-pk-over { outline: 3px solid var(--gold); background: rgba(255, 212, 59, .18); }
+.pc[draggable="true"] { cursor: grab; }
+body.wildp #pk-box, body.wildp #pk-bc { display: none; }
+.pc .pa .pt-send { border: 0; border-radius: 8px; background: rgba(0, 0, 0, .08); }
