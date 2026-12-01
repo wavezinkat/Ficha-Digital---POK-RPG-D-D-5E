@@ -1,5 +1,5 @@
 /* Cache versionado da mesa. Músicas, papéis de parede e sprites remotos entram conforme o uso. */
-const SHELL = "pokerpg-shell-field-master-lore-v3";
+const SHELL = "pokerpg-shell-field-footer-v1";
 const RUNTIME = "pokerpg-runtime-v2";
 const CORE = [
   "./css/base.css",
