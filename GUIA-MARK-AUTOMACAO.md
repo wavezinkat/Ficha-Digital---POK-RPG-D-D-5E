@@ -53,3 +53,21 @@ Sem configurar nada, o Mark já executa as ordens mais comuns pelo cérebro loca
 Novos: `js/master/folders.js`, `pk-transfer.js`, `mark-actions.js`, `mark-parser.js`, `mark-ui.js`, `css/folders.css`, `css/mark.css`, `api/mark.js`.
 Alterados (só acréscimos): `index.html` (+2 links CSS, +4 scripts) e `sw.js` (lista de cache + versão `v3`, para o app instalado receber os novos arquivos).
 As pastas ficam guardadas dentro do perfil "Selvagem" (campo `mf`), então entram sozinhas no salvamento/`.json` do mestre; fichas antigas abrem normalmente.
+
+
+## Atualização — Livros da Geração 8 e 9, golpes e selvagens
+
+**Evoluções (conforme os livros)** — `js/data/gen89-patch.js`
+- Milcery → Alcremie (nv 6 + um dos 7 doces; passo a passo do teste de Acrobacia/Atuação na ficha), Yamask de Galar → Runerigus (nv 12, perder 49 PV numa batalha, passagem espiritual), Farfetch'd de Galar → Sirfetch'd (nv 10, 3 críticos), Toxel → Toxtricity (nv 8, conhecer Confide, forma pela natureza), Clobbopus → Grapploct (nv 8, conhecer Taunt), Snom → Frosmoth (nv 8, lealdade 2, à noite), Sinistea → Polteageist (Chipped/Cracked Pot), Slowpoke de Galar (Galarica Cuff/Wreath), Applin (Sweet/Tart/Syrupy Apple) e os itens da Geração 9 (Armors, Teacups, Metal Alloy).
+- Itens novos no catálogo (categoria "evolução"). O item de evolução é **consumido** ao evoluir. A ficha confere nível, item, lealdade, golpe conhecido e natureza; o que depende da história (ex.: "à noite") aparece como • para o Mestre conferir.
+- A Geração 9 só traz evoluções por item; o livro não define outras.
+
+**Golpes**
+- A aba "Por nível" agora mostra todas as faixas liberadas até o nível do Pokémon (Inicial, 2, 6, 10, 14, 18), destacando a mais recente. Antes só aparecia o nível exato, então nos níveis 3–5, 7–9 etc. ficava vazia.
+- Novas abas **TMs** (com marca STAB) e **Egg Moves**. Ao subir de nível numa faixa, o aviso lista os Moves novos.
+
+**Selvagens**
+- Golpes: priorizam os que a espécie aprende por nível, com preferência por ofensivos e STAB (~71% só com golpes por nível); ~28% trazem 1 TM (de preferência STAB, limitado pelo preço do TM em relação ao nível); ~10% trazem 1 Egg Move (nas espécies que têm).
+- 33% de chance de Habilidade Oculta (quando a espécie tem).
+- Filtro novo **"Com item segurado (aleatório)"** (itens seguráveis e berries). Chansey: 5% de Lucky Egg (e só ela: nenhuma outra espécie sorteia Lucky Egg). O item é guardado ao salvar e acompanha o Pokémon ao ser entregue.
+- O Mark entende "com item segurado" e usa as mesmas regras.

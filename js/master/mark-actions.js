@@ -243,6 +243,7 @@
   });
   def('create_wild_pokemon', 'Criar Pokémon selvagens', 'Gera Pokémon selvagens (aparecem na janela Selvagens) por filtros ou por espécie. Pode entregá-los direto a treinadores/pastas.', O({
     count: NUM('Quantidade (1 a 40).'), species: LST('Espécies específicas (se informado, ignora os filtros de tipo/habitat).'), level: NUM('Nível fixo.'), level_min: NUM('Nível mínimo'), level_max: NUM('Nível máximo'), ...FILT, shiny: BOOL('Forçar shiny (true) ou proibir (false). Omitido = chance normal de 2%.'),
+    held_item: BOOL('true = cada selvagem vem com um item segurado aleatório (Chansey tem 5% de chance de Lucky Egg).'),
     deliver_to: O(TG)
   }), a => {
     const n = num(a.count, 1, MAX.pokemon, 1), fixed = a.level != null ? num(a.level, 1, 20, 1) : null, out = [], warn = [];
@@ -253,7 +254,7 @@
     if (arr(a.species).length && !ok.length) fail(`Não encontrei a espécie "${txt(arr(a.species)[0], 40)}".`);
     const pl = ok.length ? ok : pool({ ...a, level_max: hi });
     if (!pl.length) fail('Nenhum Pokémon corresponde a esses filtros. Afrouxe tipo, habitat, região ou SR.');
-    for (let i = 0; i < n; i++) { const lv = Math.max(L(), 1), fit = pl.filter(x => x.ml <= lv), s = ok.length ? ok[i % ok.length] : pick(fit.length ? fit : pl), p = buildPk(s, lv, { shiny: a.shiny }); p.wildFrom = 1; out.push(p) }
+    for (let i = 0; i < n; i++) { const lv = Math.max(L(), 1), fit = pl.filter(x => x.ml <= lv), s = ok.length ? ok[i % ok.length] : pick(fit.length ? fit : pl), p = buildPk(s, lv, { shiny: a.shiny }); const wab = wildAbility(s); if (wab) { p.ab = wab[0]; p.abAny = !!wab[1] } if (a.held_item) { const h = wildHeld(s); if (h) p.held = h } p.wildFrom = 1; out.push(p) }
     if (a.deliver_to && hasTarget(a.deliver_to)) {
       const tr = targets(a.deliver_to), res = fdDistribute(out.map(strip), tr);
       return `${plural(res.length, 'Pokémon selvagem gerado', 'Pokémon selvagens gerados')} e entregue(s): ${fdSummary(res)}.`;

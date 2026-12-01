@@ -3,7 +3,7 @@
 let MASTER=null,DR='',MT=null;
 const MKEY='pokeRpgMaster',WILDL=()=>{const a=MASTER?MASTER.wild:[];a.forEach(pkFix);return a},srl=v=>v==.125?'1/8':v==.25?'1/4':v==.5?'1/2':String(v),
 SRS=HASDB?[...new Set(PKDB.map(s=>s.sr))].sort((a,b)=>a-b):[],RGS=HASDB?[...new Set(PKDB.map(s=>s.rg).filter(Boolean))].sort():[],
-WF={n:3,lvMin:1,lvMax:5,srMin:0,srMax:30,types:[],biomes:[],region:'',official:true,forms:true};
+WF={n:3,lvMin:1,lvMax:5,srMin:0,srMax:30,types:[],biomes:[],region:'',official:true,forms:true,held:false};
 document.body.insertAdjacentHTML('beforeend',`<aside id="lrail" class="hide"><button data-d="tr" data-t="Treinadores do mestre" onclick="masterDrawer('tr')"><i class="fas fa-users"></i></button></aside><section id="drawer" class="hide"><header><b id="dr-t"></b><button onclick="masterDrawer('')" title="Fechar"><i class="fas fa-xmark"></i></button></header><div id="dr-b"></div></section>`);
 
 /* ---- dados do perfil ---- */

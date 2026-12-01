@@ -8,8 +8,8 @@ function masterLoadCache(){try{const d=JSON.parse(localStorage.getItem(MKEY));if
 function enterMaster(d){const tr=(Array.isArray(d.trainers)?d.trainers:[]).filter(t=>t&&typeof t=='object').map(normChar),wl=[];(Array.isArray(d.wild)?d.wild:[]).forEach(o=>{try{wl.push(pkClean(o))}catch(e){}});
  const shift=tr.some(t=>t.isWild)?0:1;if(shift)tr.unshift(mkWild());
  MASTER={name:String(d.name||'Mestre').slice(0,60),trainers:tr,active:Math.min(Math.max((+d.active||0)+shift,0),Math.max(0,tr.length-1)),wild:wl};
- document.body.classList.add('master');show('pkd',0);show('start',0);$('lrail').classList.remove('hide');
+ document.body.classList.add('master');$('site-icon').href='img/field/master-ball.png';show('pkd',0);show('start',0);$('lrail').classList.remove('hide');
  if(!$('mname'))$('top').insertAdjacentHTML('beforeend','<span id="mname"></span>');$('mname').textContent='👑 '+MASTER.name;
  sfx('ok');switchTo(MASTER.active,1);if(tr.length==1){masterDrawer('tr');toast(`Modo Mestre: ${MASTER.name}. O perfil "Selvagem" já foi criado — use "Novo treinador" para adicionar jogadores e NPCs.`)}else toast(`Modo Mestre: ${MASTER.name} — ${tr.length-1} treinador(es) + Selvagem.`)}
-function goHome(){if(MASTER){if(!confirm('Sair do modo mestre? O perfil é salvo automaticamente neste navegador (use "Baixar" em Configurar para guardar o arquivo).'))return;masterSaveNow();MASTER=null;CS=null;DR='';$('drawer').classList.add('hide');$('lrail').classList.add('hide');document.body.classList.remove('master','mdrawer');const b=$('mname');if(b)b.remove()}$('toast').classList.remove('on');show('start',1)}
+function goHome(){if(MASTER){if(!confirm('Sair do modo mestre? O perfil é salvo automaticamente neste navegador (use "Baixar" em Configurar para guardar o arquivo).'))return;masterSaveNow();MASTER=null;CS=null;DR='';$('drawer').classList.add('hide');$('lrail').classList.add('hide');document.body.classList.remove('master','mdrawer');$('site-icon').href='img/field/poke-ball.png';const b=$('mname');if(b)b.remove()}$('toast').classList.remove('on');show('start',1)}
 

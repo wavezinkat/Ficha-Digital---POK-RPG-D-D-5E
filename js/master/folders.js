@@ -55,7 +55,7 @@ function fdNormLoc(t) {
 function fdPlace(p, t) {
   fdNormLoc(t);
   const c = JSON.parse(JSON.stringify(p));
-  delete c.wildFrom; c.held = null;
+  delete c.wildFrom; c.held = p.held ? JSON.parse(JSON.stringify(p.held)) : null;
   c.loc = t.pokemons.filter(q => q.loc == 'party').length < getMaxMain(+t.level || 1) ? 'party' : 'box';
   t.pokemons.push(c);
   return c;

@@ -96,6 +96,7 @@
     const args = { count: toNum(m[1]) || 1, ...levelOf(c), ...srOf(c) }, t = typesOf(c), h = habitatsOf(c), r = regionOf(c);
     if (t.length) args.types = t; if (h.length) args.habitats = h; if (r) args.region = r;
     if (/\bshiny|brilhante/.test(c.n)) args.shiny = true;
+    if (/\b(?:com|segurando|que segura\w*)\s+(?:um\s+)?item(?:s)?(?:\s+segurad\w+)?\b|item segurado/.test(c.n)) args.held_item = true;
     if (/\b(?:com|incluindo|inclua)\s+(?:formas|regionais)|formas regionais/.test(c.n) && !/\bsem formas|sem regionais/.test(c.n)) args.include_forms = true;
     if (/\bsem formas|sem regionais/.test(c.n)) args.include_forms = false;
     if (/\bfan[- ]?made|homebrew|nao oficiais/.test(c.n)) args.official = false;

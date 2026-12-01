@@ -43,7 +43,9 @@ body:has(#start:not(.hide)) :is(#hdr,#rail){visibility:hidden}
 #start .field-heading{font:650 clamp(21px,2vw,27px)/1.2 Outfit,sans-serif;letter-spacing:-.035em;color:#f0f3ee;margin:0}
 .field-page>section+section{margin-top:clamp(22px,2.2vw,32px)}
 .field-tools{display:grid;gap:12px;margin-top:13px}
-.field-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field-tools{grid-template-columns:repeat(4,minmax(0,1fr))}
+:where(html.mob) .field-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.mob .lore-link{display:none}
 .field-tool{border:1px solid var(--field-edge);border-radius:11px;background:var(--field-panel);color:#eff4ee;text-align:left;transition:transform .16s,border-color .16s,background .16s;font-family:Outfit,sans-serif}
 .field-tool:hover{transform:translateY(-2px);background:#222d30;border-color:#71827e}
 .field-tool{display:flex;align-items:center;min-height:88px;padding:14px 16px;gap:14px}
@@ -53,6 +55,20 @@ body:has(#start:not(.hide)) :is(#hdr,#rail){visibility:hidden}
 .field-tool strong,.field-tool small{display:block}
 .field-tool strong{font-size:18px;font-weight:600;letter-spacing:-.025em;margin-bottom:3px}
 .field-tool small{color:var(--field-muted);font-size:14px;line-height:1.35}
+.lore-tool{--tool-bg:#393027;--tool-edge:#68523b;text-decoration:none}
+.lore-tool .tool-art{color:#f0c77a;font-size:22px}
+.lore-title{width:fit-content}
+.lore-link:is(:hover,:focus-visible) .lore-title{color:#f0c77a;text-shadow:0 0 .7em #edb45155}
+.lore-tool:is(:hover,:focus-visible){border-color:#aa8551}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  @supports (background-clip:text){
+    .lore-link:is(:hover,:focus-visible) .lore-title{
+      background:linear-gradient(110deg,#f0c77a 38%,#fff9dd 50%,#f0c77a 62%) 0 center/300% 100%;
+      background-clip:text;color:transparent;animation:lore-gleam .8s ease-out;
+    }
+  }
+}
+@keyframes lore-gleam{from{background-position:100% center}to{background-position:0 center}}
 .field-section-head,.field-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .field-mono{font-size:11px;color:#aebbb9}
 
@@ -66,7 +82,9 @@ body{background-color:#142023;background-image:radial-gradient(#63766d30 1px,tra
 body[style*="background-image"]{background-size:cover}
 #top{background:#b9423e;border-bottom:2px solid #392c2b;box-shadow:none}
 #top .logo{font:750 22px/1 Outfit,sans-serif;letter-spacing:-.05em;border:0;background:none;box-shadow:none;text-shadow:none;color:white}
-#top .field-ball{width:27px;height:27px}
+#top .field-ball{display:inline-block;width:27px;height:27px}
+body.master #logo .field-ball{background:transparent url(../img/field/master-ball.png) center/160% no-repeat;border:0;box-shadow:none;transform:none;image-rendering:pixelated}
+body.master #logo .field-ball::after{content:none}
 #dock,#lrail,#drawer,#statbar{background:#1b262a;backdrop-filter:none;-webkit-backdrop-filter:none}
 #dock{border-radius:13px;border-color:#415054;box-shadow:0 3px 15px #0002}
 #dock button{border-radius:8px;color:#d1d9d8}#dock button span{font-size:12px}

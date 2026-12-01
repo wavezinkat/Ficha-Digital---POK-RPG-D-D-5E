@@ -5,7 +5,7 @@
 <link rel="preload" as="image" href="img/field/kanto.webp">
 <script>/* celular: liga html.mob (tela estreita ou celular deitado) antes de desenhar a página */(function(){var h=document.documentElement,q=matchMedia("(max-width:900px),(max-height:520px) and (pointer:coarse)");function f(){var m=q.matches;h.classList.toggle("mob",m);h.classList.toggle("land",m&&innerWidth>innerHeight)}f();addEventListener("resize",f);addEventListener("orientationchange",f)})()</script>
 <title>PokéRPG · Central de aventura</title>
-<link rel="icon" href="img/field/poke-ball.png">
+<link id="site-icon" rel="icon" href="img/field/poke-ball.png">
 <link rel="stylesheet" href="css/fontawesome.min.css">
 <link rel="stylesheet" href="css/base.css">
 <template id="game-styles">
@@ -228,6 +228,7 @@
       <a href="#central" aria-current="page">Central</a>
       <button type="button" data-entry="library">Biblioteca</button>
       <button type="button" data-extra>Guia de regras</button>
+      <a class="lore-link" href="https://pok-lore.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Conto dos Heróis (abre em nova aba)"><span class="lore-title">Conto dos Heróis</span></a>
     </nav>
     <button type="button" id="field-audio" class="field-audio" aria-label="Silenciar áudio"><i class="fas fa-volume-high" aria-hidden="true"></i><span>Som ligado</span></button>
   </div></header>
@@ -250,6 +251,7 @@
         <button type="button" class="field-tool master-tool" data-entry="master"><span class="tool-art"><img src="img/field/master-ball.png" alt=""></span><span><strong>Modo Mestre</strong><small>Gerencie a mesa e os encontros.</small></span></button>
         <button type="button" class="field-tool random-tool" data-entry="random"><span class="tool-art"><img src="img/field/rare-candy.png" alt=""></span><span><strong>Treinador aleatório</strong><small>Gere uma ficha para jogar.</small></span></button>
         <button type="button" class="field-tool guide-tool" data-extra><span class="tool-art"><img src="img/field/town-map.png" alt=""></span><span><strong>Guia de regras</strong><small>Consulte o livro com o Phillip.</small></span></button>
+        <a class="field-tool lore-link lore-tool" href="https://pok-lore.vercel.app" target="_blank" rel="noopener noreferrer"><span class="tool-art" aria-hidden="true"><i class="fas fa-book-open"></i></span><span><strong class="lore-title">Conto dos Heróis</strong><small>Leia a história em uma nova aba.</small></span></a>
       </div>
     </section>
     <section aria-labelledby="field-party"><div class="field-section-head"><h2 class="field-heading" id="field-party">Melhores treinadores</h2><span class="field-mono">TIMES EM DESTAQUE</span></div>
@@ -386,6 +388,7 @@
 <script src="js/data/inventory-data.js"></script>
 <script src="js/features/inventory.js"></script>
 <script src="js/data/pokemon-types.js"></script>
+<script src="js/data/gen89-patch.js"></script>
 <script src="js/features/pokemon/core.js"></script>
 <script src="js/data/sprite-forms.js"></script>
 <script src="js/features/pokemon/sprites.js"></script>
